@@ -1,0 +1,60 @@
+.parent {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .todo-container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 30px;
+      width: 100%;
+      max-width: 700px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease;
+      color: #fff;
+    }
+    .btn-custom:hover {
+      transform: scale(1.05);
+    }
+
+    .todo-item {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .todo-item:hover {
+      transform: translateY(-3px);
+      background: #f1f1f1;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      padding: 0.5em 0.8em;
+      border-radius: 8px;
+    }
+
+    .badge-pending { background: #f59e0b; color: white; }
+    .badge-completed { background: #10b981; color: white; }
+    .badge-hold { background: #3b82f6; color: white; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }

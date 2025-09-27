@@ -1,0 +1,102 @@
+<div class="parent">
+  <div class="container">
+    <div class="todo-container">
+      <h2 class="text-center mb-4 fw-bold text-primary">✨ My Todo App</h2>
+
+      <!-- Create Task -->
+      <form class="row g-3 mb-4" (ngSubmit)="addTask()">
+        <div class="col-md-8">
+          <input 
+            type="text"
+            class="form-control"
+            placeholder="Enter new task..."
+            [ngModel]="newTask()" 
+            (ngModelChange)="newTask.set($event)" 
+            name="taskInput"
+          />
+        </div>
+        <div class="col-md-4 d-grid">
+          <button type="submit" class="btn btn-custom">Add Task</button>
+        </div>
+      </form>
+
+      <!-- Filter Section -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <select 
+            class="form-select"
+            [ngModel]="filter()" 
+            (ngModelChange)="filter.set($event)" 
+            name="statusFilter"
+          >
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="On Hold">On Hold</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <input 
+            type="text"
+            class="form-control"
+            placeholder="Search tasks..."
+            [ngModel]="search()" 
+            (ngModelChange)="search.set($event)" 
+            name="searchInput"
+          />
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="todo-list">
+        <div 
+          class="todo-item d-flex justify-content-between align-items-center"
+          *ngFor="let task of filteredTasks()"
+        >
+          <!-- Edit Mode -->
+          <ng-container *ngIf="task.editing; else viewMode">
+            <input 
+              type="text"
+              class="form-control me-2"
+              [value]="task.title"
+              #editInput
+            />
+            <button class="btn btn-sm btn-success me-2" (click)="saveTask(task, editInput.value)">Save</button>
+            <button class="btn btn-sm btn-secondary" (click)="task.editing=false">Cancel</button>
+          </ng-container>
+
+          <!-- View Mode -->
+          <ng-template #viewMode>
+            <span>{{ task.title }}</span>
+            <div>
+              <span 
+                class="badge me-2"
+                [ngClass]="{
+                  'badge-pending': task.status === 'Pending',
+                  'badge-completed': task.status === 'Completed',
+                  'badge-hold': task.status === 'On Hold'
+                }"
+              >
+                {{ task.status }}
+              </span>
+
+              <!-- Change Status -->
+              <select 
+                class="form-select form-select-sm d-inline-block w-auto me-2"
+                (change)="changeStatus(task, $any($event.target).value)"
+              >
+                <option value="Pending" [selected]="task.status === 'Pending'">Pending</option>
+                <option value="Completed" [selected]="task.status === 'Completed'">Completed</option>
+                <option value="On Hold" [selected]="task.status === 'On Hold'">On Hold</option>
+              </select>
+
+              <!-- Edit / Delete -->
+              <button class="btn btn-sm btn-warning me-2" (click)="editTask(task)">Edit</button>
+              <button class="btn btn-sm btn-danger" (click)="deleteTask(task)">Delete</button>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
